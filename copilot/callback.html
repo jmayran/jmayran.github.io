@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Copilot sign in</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0b0d10; color: #e8eaed; font: 22px/1.5 system-ui, sans-serif; }
+  a { color: #8ab4f8; }
+</style>
+</head>
+<body>
+<main>
+  <p id="status">Returning to Copilot.</p>
+  <p><a id="back" href="teslacopilot://oauth">Return to Copilot</a></p>
+</main>
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const code = params.get("code");
+  const state = params.get("state");
+  if (code && state) {
+    const target = "teslacopilot://oauth?code=" + encodeURIComponent(code) + "&state=" + encodeURIComponent(state);
+    document.getElementById("back").href = target;
+    window.location.replace(target);
+  } else {
+    document.getElementById("status").textContent = "Sign in did not finish. Go back to Copilot and try again.";
+  }
+</script>
+</body>
+</html>
